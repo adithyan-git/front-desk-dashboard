@@ -1,12 +1,14 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { CiCalendar } from "react-icons/ci";
 import { GoPeople } from "react-icons/go";
 import { MdOutlineDashboard } from "react-icons/md";
 import SheduleDate from "./SheduleDate";
 import People from "./People";
 import ServicesProducts from "./ServicesProducts";
+import MyContext from "../myContext";
 
 const AddFilter = () => {
+  const { allData, setAlldata } = useContext(MyContext);
   const [initial, setInitial] = useState(true);
   const [sheduleDate, setSheduledate] = useState(false);
   const [people, setPeople] = useState(false);
@@ -90,8 +92,12 @@ const AddFilter = () => {
         <div className="col-span-8 h-full p-4">
           <div>
             {sheduleDate || initial ? <SheduleDate /> : null}
-            {people ? <People /> : null}
-            {serviceProducts ? <ServicesProducts /> : null}
+            {people ? (
+              <People allData={allData} setAlldata={setAlldata} />
+            ) : null}
+            {serviceProducts ? (
+              <ServicesProducts allData={allData} setAlldata={setAlldata} />
+            ) : null}
           </div>
         </div>
       </div>

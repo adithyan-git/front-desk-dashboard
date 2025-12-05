@@ -2,7 +2,6 @@ import React from "react";
 import { IoSearch } from "react-icons/io5";
 
 const Searchbar = ({ placeholder, value, onChange, count }) => {
-
   return (
     <div>
       <div className="flex items-center gap-2.5 w-full h-8 border border-[#E2E8F0]  rounded-md px-2 bg-[#F9FAFB]">
@@ -10,7 +9,7 @@ const Searchbar = ({ placeholder, value, onChange, count }) => {
         <input
           type="search"
           placeholder={placeholder}
-          value={value} // controlled input
+          value={value}
           onChange={(e) => onChange(e.target.value)}
           className="outline-0 w-full font-geist text-[14px] font-normal text-[#9CA3AF] "
         />

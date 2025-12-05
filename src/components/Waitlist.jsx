@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { CiFilter, CiSearch } from "react-icons/ci";
 import { FiColumns } from "react-icons/fi";
 import { LuDownload } from "react-icons/lu";
@@ -8,14 +8,48 @@ import AddFilter from "./AddFilter";
 import { MdKeyboardArrowDown, MdKeyboardArrowUp } from "react-icons/md";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import EditColumns from "./EditColumns";
-
+import MyContext from "../myContext";
+import data from "../details";
 const Waitlist = ({ width }) => {
-  const [showEditColumns, setShowEditColumns] = useState(false);
-  const [show, setShow] = useState(false);
+  const [allData, setAlldata] = useState(data);
+  const { initialValue, setInitialValue, resetValue } = useContext(MyContext);
 
-  const showFilter = () => {
-    setShow(true);
-  };
+  const [showEditColumns, setShowEditColumns] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+  const [show, setShow] = useState(false);
+  const popupRefone = useRef(null);
+  const buttonRefone = useRef(null);
+  const popupReftwo = useRef(null);
+  const buttonReftwo = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (popupRefone.current?.contains(event.target)) return;
+
+      if (buttonRefone.current?.contains(event.target)) return;
+
+      setShow(false);
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+  const toggleone = () => setShow((prev) => !prev);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (popupReftwo.current?.contains(event.target)) return;
+
+      if (buttonReftwo.current?.contains(event.target)) return;
+
+      setShowEditColumns(false);
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const toggletwo = () => setShowEditColumns((prev) => !prev);
 
   const [count, setCount] = useState(15);
 
@@ -27,9 +61,6 @@ const Waitlist = ({ width }) => {
     setCount(count - 1);
   };
 
-  const hideFilter = () => {
-    setShow(false);
-  };
   const waitlist = [
     {
       id: 1,
@@ -49,8 +80,8 @@ const Waitlist = ({ width }) => {
   ];
   return (
     <div className="py-2 px-2 h-full ">
-      <div className="px-4 rounded-md pt-3.5  h-full  bg-white flex flex-col justify-between">
-        <div className=" h-[28%] ">
+      <div className="px-4 rounded-md pt-3.5 h-full bg-white flex flex-col justify-between">
+        <div className="h-[28%]">
           <div>
             <h6 className="text-[20px] font-semibold text-[#334155] font-geist">
               Waitlist
@@ -77,7 +108,8 @@ const Waitlist = ({ width }) => {
 
             <div className="mt-4 flex justify-between items-center relative ">
               <div
-                onClick={show ? hideFilter : showFilter}
+                ref={buttonRefone}
+                onClick={toggleone}
                 tabIndex={0}
                 className="w-fit cursor-pointer  focus:shadow-[#c2c9d5] focus:shadow-[0px_2px_5px_0px] shadow-[0px_2px_5px_0px] shadow-[#d5dce4] hover:shadow-[0px_2px_5px_0px]  hover:shadow-[#c2c9d5]   bg-[#F1F5F9] rounded-md px-3 h-10 flex items-center gap-1.5 relative after:content-[''] after:absolute after:w-0 hover:after:w-full hover:after:transition-all hover:after:duration-500  after:rounded-md after:h-full after:top-0 after:left-0 after:bg-blue-100"
               >
@@ -88,8 +120,13 @@ const Waitlist = ({ width }) => {
               </div>
 
               {show && (
-                <span className="absolute top-11 left-0 z-50">
-                  <AddFilter />
+                <span
+                  className="absolute top-11 left-0 z-50 "
+                  ref={popupRefone}
+                >
+                  <MyContext.Provider value={{ allData, setAlldata }}>
+                    <AddFilter />
+                  </MyContext.Provider>
                 </span>
               )}
 
@@ -98,6 +135,7 @@ const Waitlist = ({ width }) => {
                   <CiSearch className="text-[14px] text-[#64748B]" />
                   <input
                     type="search"
+                    onChange={(e) => setSearchValue(e.target.value)}
                     className="text-[12px] font-medium text-[#94A3B8] font-geist outline-0"
                     placeholder="Search client"
                   />
@@ -107,22 +145,35 @@ const Waitlist = ({ width }) => {
                   <TfiReload className="text-[16px] text-[#334155] cursor-pointer hover:rotate-z-180 duration-500" />
                   <FiColumns
                     className="text-[16px] text-[#334155] cursor-pointer"
-                    onClick={() => setShowEditColumns(!showEditColumns)}
+                    ref={buttonReftwo}
+                    onClick={toggletwo}
                   />
                   <LuDownload className="text-[16px] text-[#334155] cursor-pointer" />
-                  {showEditColumns ? (
-                    <div className="absolute top-9 right-0 w-fit h-fit z-50">
-                      <EditColumns className="" />
+                  {showEditColumns && (
+                    <div
+                      className="absolute top-9 right-0 w-fit h-fit z-50"
+                      ref={popupReftwo}
+                    >
+                      <EditColumns
+                        className=""
+                        initialValue={initialValue}
+                        setInitialValue={setInitialValue}
+                        resetValue={resetValue}
+                      />
                     </div>
-                  ) : null}
+                  )}
                 </div>
               </div>
             </div>
           </div>
         </div>
         <div className="w-full h-[72%] rounded-t-md  flex flex-col justify-end ">
-          <div className="overflow-x-scroll overflow-y-scroll scrollbar-no-arrows rounded-t-md  custom-scroll">
-            <Table width={width} />
+          <div className="overflow-x-scroll overflow-y-scroll scrollbar-no-arrows rounded-t-md  custom-scroll h-full">
+            <Table
+              width={width}
+              searchValue={searchValue}
+              editvalue={initialValue}
+            />
           </div>
           <div className=" w-full  flex items-center px-4 justify-between  ">
             <div className="flex items-center gap-8">

@@ -1,21 +1,37 @@
 import React, { useEffect, useState } from "react";
 import Searchbar from "./Searchbar";
 import { FaAngleDown } from "react-icons/fa";
-import data from "../details";
-const ServicesProducts = () => {
+const ServicesProducts = ({ allData }) => {
+  const [datas, setDatas] = useState(allData);
   const [searchText, setSearchText] = useState("");
   const [initial, setInitial] = useState(true);
   const [selected, setSelected] = useState(1);
+
+  const changeCheck = (service) => {
+    const updatedValue = datas.map((data) =>
+      data.id === service.id
+        ? {
+            ...data,
+            serviceStatus:
+              data.serviceStatus === "unchecked" ? "checked" : "unchecked",
+          }
+        : data
+    );
+    setDatas(updatedValue);
+  };
+
+  const checkedItems = datas.filter((data) => data.serviceStatus === "checked");
 
   useEffect(() => {
     if (initial) {
       setSelected(1);
     }
   }, [initial]);
+
   const services =
     searchText.trim() === ""
       ? []
-      : data.filter((item) =>
+      : datas.filter((item) =>
           item.services.toLowerCase().includes(searchText?.toLowerCase())
         );
 
@@ -157,27 +173,33 @@ const ServicesProducts = () => {
             ))}
           </div>
           <div className="w-full mt-2.5 h-[150px] overflow-y-scroll scrollbar-no-arrows custom-scroll">
-            {services.map((service, index) => (
-              <div
-                className="w-full flex items-center justify-between mb-2 "
-                key={index}
-              >
-                <div className="flex items-center gap-2">
-                  <input type="checkbox" />
-                  <p className="text-[#374151] text-[14px] font-geist font-normal">
-                    {service.services}
-                  </p>
+            {(searchText.length === 0 ? checkedItems : services).map(
+              (service, index) => (
+                <div
+                  className="w-full flex items-center justify-between mb-2 "
+                  key={index}
+                >
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={service.serviceStatus === "checked"}
+                      onChange={() => changeCheck(service)}
+                    />
+                    <p className="text-[#374151] text-[14px] font-geist font-normal">
+                      {service.services}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="bg-[#F8FAFC] rounded-md p-2 text-[#475467] text-[10px] font-geist font-geist">
+                      Class
+                    </span>
+                    <span className="bg-[#F8FAFC] rounded-md p-2 text-[#039855] text-[10px] font-geist font-medium">
+                      Public
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="bg-[#F8FAFC] rounded-md p-2 text-[#475467] text-[10px] font-geist font-geist">
-                    Class
-                  </span>
-                  <span className="bg-[#F8FAFC] rounded-md p-2 text-[#039855] text-[10px] font-geist font-medium">
-                    Public
-                  </span>
-                </div>
-              </div>
-            ))}
+              )
+            )}
           </div>
         </div>
       ) : null}

@@ -8,6 +8,7 @@ const data = [
     payerPhone: "+91 96655968876",
     services: "Private Language Session",
     scheduled: "Sun, 07 Jan 2024 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 2,
@@ -17,7 +18,9 @@ const data = [
     email: "hannibalsmith@gmail.com",
     payerPhone: "+91 96657862254",
     services: "Swim beginner for class new Session",
+    serviceStatus: "unchecked",
     scheduled: "Sun, 07 Jan 2024 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 3,
@@ -27,7 +30,10 @@ const data = [
     email: "aprilcurtis@gmail.com",
     payerPhone: "+91 966558441503",
     services: "Fitness Session",
+    serviceStatus: "unchecked",
+
     scheduled: "Sat, 06 Jan 2024 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 4,
@@ -37,7 +43,10 @@ const data = [
     email: "smith@gmail.com",
     payerPhone: "+91 96653605363",
     services: "Aerobics Session",
+    serviceStatus: "unchecked",
+
     scheduled: "Sun, 07 Jan 2024 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 5,
@@ -47,7 +56,10 @@ const data = [
     email: "michaelknight@gmail.com",
     payerPhone: "+91 966503534287",
     services: "Boxing Session",
+    serviceStatus: "unchecked",
+
     scheduled: "Fri, 05 Jan 2024 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 6,
@@ -57,7 +69,10 @@ const data = [
     email: "hannibalsmith@gmail.com",
     payerPhone: "+91 96653029650",
     services: "Kids Play Session",
+    serviceStatus: "unchecked",
+
     scheduled: "Thu, 04 Jan 2024 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 7,
@@ -67,7 +82,10 @@ const data = [
     email: "mikeh@gmail.com",
     payerPhone: "+91 96656812220",
     services: "Appointment Session",
+    serviceStatus: "unchecked",
+
     scheduled: "Sat, 06 Jan 2024 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 8,
@@ -77,7 +95,10 @@ const data = [
     email: "smit@gmail.com",
     payerPhone: "+91 966546428109",
     services: "Exercise Session",
+    serviceStatus: "unchecked",
+
     scheduled: "Sat, 29 Dec 2023 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 9,
@@ -87,7 +108,10 @@ const data = [
     email: "templeton@gmail.com",
     payerPhone: "+91 9665894805058",
     services: "Session Session",
+    serviceStatus: "unchecked",
+
     scheduled: "Sun, 07 Jan 2024 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 10,
@@ -97,7 +121,10 @@ const data = [
     email: "peterthornton@gmail.com",
     payerPhone: "+91 966558441497",
     services: "Boxing Session",
+    serviceStatus: "unchecked",
+
     scheduled: "Wed, 03 Jan 2024 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 11,
@@ -107,7 +134,10 @@ const data = [
     email: "lynn@gmail.com",
     payerPhone: "+91 966502464282",
     services: "Fitness Session",
+    serviceStatus: "unchecked",
+
     scheduled: "Mon, 27 Dec 2023 2:42 PM",
+    checkStatus: "unchecked",
   },
   {
     id: 12,
@@ -117,7 +147,10 @@ const data = [
     email: "decker@gmail.com",
     payerPhone: "+91 966558441493",
     services: "Kids Play Session",
+    serviceStatus: "unchecked",
+
     scheduled: "Sun, 07 Jan 2024 2:42 PM",
+    checkStatus: "unchecked",
   },
 ];
 
